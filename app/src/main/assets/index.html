@@ -85,6 +85,7 @@ a{color:#6ee7b7}
 <div class="row" style="margin-top:8px"><label style="display:flex;gap:6px;align-items:center;flex:1;min-width:150px">Ping <select id="pks" style="flex:1" onchange="pick('p',this.value)"></select></label><label style="display:flex;gap:6px;align-items:center;flex:1;min-width:150px">Bip <select id="bks" style="flex:1" onchange="pick('b',this.value)"></select></label></div>
 <div class="row" style="margin-top:8px"><span>Menzil</span><input type="range" id="radR" min="0" max="19" value="6" oninput="$('rad3').value=this.value;$('rv3').textContent=STEPS[this.value];rf()"><b><span id="radRv">8</span> km</b></div>
 <canvas id="rd"></canvas>
+<div class="row"><button class="g" id="dtb" onclick="dtToggle()">📟 Dedektör kapalı</button><span class="sub" id="dtv" style="margin:0"></span></div>
 <div id="ri">Bir noktaya dokun, firma bilgisi burada açılsın.</div>
 </div>
 
@@ -287,6 +288,11 @@ function pick(k,v){if(k=="p")pk=v;else bk=v;try{localStorage.setItem(k=="p"?"mr_
 $("pks").innerHTML=Object.keys(PS).map(n=>`<option ${n==pk?"selected":""}>${n}</option>`).join("");
 $("bks").innerHTML=Object.keys(BS).map(n=>`<option ${n==bk?"selected":""}>${n}</option>`).join("");
 function click(){tone(700,520,.05,.04)}
+let dtOn=false,dtT=null;
+function dtTick(){if(!dtOn)return;const rows=window._rb||[],R=window._R||8;const tg=rows.find(r=>r.i==window._sel)||rows[0];let wait=1000;
+ if(tg){const k=Math.min(1,tg.d/R),f=500+(1-k)*1100;wait=110+k*1100;tone(f,f,.07,.06,"square");$("dtv").textContent="Hedef: "+tg.f[1]+" · "+tg.d.toFixed(1)+" km"}else $("dtv").textContent="Menzilde firma yok";
+ dtT=setTimeout(dtTick,wait)}
+function dtToggle(){dtOn=!dtOn;clearTimeout(dtT);$("dtb").textContent=dtOn?"📟 Dedektör açık":"📟 Dedektör kapalı";if(dtOn){if(!sndOn)snd(1);dtTick()}else $("dtv").textContent=""}
 function sw(){tone(380,760,.18,.05)}
 function lock(){tone(800,800,.08,.08);setTimeout(()=>tone(1250,1250,.12,.08),90)}
 function chime(){[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,f,.28,.07),i*90))}
