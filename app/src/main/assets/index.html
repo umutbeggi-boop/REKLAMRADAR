@@ -83,7 +83,7 @@ a{color:#6ee7b7}
 <h2>🎯 Radar <small id="rn">0 firma</small><button class="g" id="snd" onclick="snd()" style="margin-left:auto;padding:6px 10px;font-size:13px">🔇 Ses kapalı</button></h2>
 <div id="fs2"></div>
 <div class="row" style="margin-top:8px"><label style="display:flex;gap:6px;align-items:center;flex:1;min-width:150px">Ping <select id="pks" style="flex:1" onchange="pick('p',this.value)"></select></label><label style="display:flex;gap:6px;align-items:center;flex:1;min-width:150px">Bip <select id="bks" style="flex:1" onchange="pick('b',this.value)"></select></label></div>
-<div class="row" style="margin-top:8px"><span>Menzil</span><input type="range" id="radR" min="1" max="15" value="8" oninput="$('rad3').value=this.value;$('rv3').textContent=this.value;rf()"><b><span id="radRv">8</span> km</b></div>
+<div class="row" style="margin-top:8px"><span>Menzil</span><input type="range" id="radR" min="0" max="19" value="6" oninput="$('rad3').value=this.value;$('rv3').textContent=STEPS[this.value];rf()"><b><span id="radRv">8</span> km</b></div>
 <canvas id="rd"></canvas>
 <div id="ri">Bir noktaya dokun, firma bilgisi burada açılsın.</div>
 </div>
@@ -94,7 +94,7 @@ a{color:#6ee7b7}
 <div class="box">
 <h2>Çevrendeki firmalar</h2>
 <div class="row"><button onclick="loc()">📍 Konumumu al</button><input id="fq" placeholder="Firma ara…" oninput="rf()" style="flex:1;min-width:120px"></div>
-<div class="row" style="margin-top:8px"><span>Yarıçap</span><input type="range" id="rad3" min="1" max="15" value="8" oninput="rv3.textContent=this.value;rf()"><b><span id="rv3">8</span> km</b></div>
+<div class="row" style="margin-top:8px"><span>Yarıçap</span><input type="range" id="rad3" min="0" max="19" value="6" oninput="rv3.textContent=STEPS[this.value];rf()"><b><span id="rv3">8</span> km</b></div>
 <div id="fs" style="margin-top:10px"></div>
 <div class="sub" style="margin:0">Varsayılan konum Esenyurt. Farklı konum için Radar sekmesindeki Konum kutusuna koordinat yapıştır.</div>
 </div>
@@ -183,6 +183,7 @@ const M={ // sektör: [arama, {hizmet:puan}]
 "AVM / Çarşı dükkanları":["avm çarşı mağazalar",{9:3,0:3,10:3}]
 };
 const T={0:"Merhaba, işletmenizin tabelasını yenilemek/yeni tabela yapmak isterseniz ücretsiz keşif ve fiyat teklifi sunabiliriz.",1:"Merhaba, Google’da çevrenizdeki müşterilerin sizi bulması için Google Ads yönetimi yapıyoruz. Ücretsiz mini analiz gönderebilirim.",2:"Merhaba, Facebook/Instagram reklamlarıyla bölgenizdeki müşterilere ulaşmanızı sağlıyoruz. Küçük bütçeyle deneme kurgusu önerebilirim.",3:"Merhaba, sosyal medya hesaplarınızı (içerik, tasarım, paylaşım) sizin için yönetiyoruz. Örnek çalışmalarımızı göndereyim mi?",4:"Merhaba, kurumsal kimliğinize uygun kartvizit tasarım ve baskı hizmeti veriyoruz. Ücretsiz tasarım taslağı hazırlayabilirim.",5:"Merhaba, ölçülü teknik çizim ve uygulama projesi hizmeti veriyoruz. Projenizi paylaşırsanız hızlıca teklif veririz.",6:"Merhaba, ürün/mekan için 3D tasarım ve görselleştirme yapıyoruz. Karar vermeden önce sonucu görmeniz için çalışma örneği paylaşabilirim.",7:"Merhaba, tanıtım broşürü tasarım ve baskısı yapıyoruz. Ücretsiz taslak hazırlayabilirim.",8:"Merhaba, ürünleriniz için profesyonel katalog tasarımı yapıyoruz. Referans katalog örneklerimi göndereyim mi?",9:"Merhaba, dükkan/bina dış cephe giydirme (kompozit, folyo, aydınlatma) işi yapıyoruz. Ücretsiz keşif için gün belirleyebilir miyiz?",10:"Merhaba, vinil ve branda baskı/uygulama hizmeti veriyoruz. Ölçü bilgisi yeterli, aynı gün teklif iletebilirim.",11:"Merhaba, kampanya ve duyurular için pankart/branda tasarım ve baskı yapıyoruz. Ölçü ve metni iletirseniz teklif hazırlayayım."};
+const STEPS=[1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,75,100,125,150];
 let lat=41.0343,lng=28.68,sel=new Set(),leads=[];
 const $=id=>document.getElementById(id);
 function tab(n){sw();if(n==4&&!gmUn)gmCheck();for(const i of[1,2,3,4]){$("p"+i).classList.toggle("hid",i!=n);$("t"+i).className=i==n?"":"g"}}
@@ -248,12 +249,12 @@ function hv(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*
 function topS(f){return Object.entries(M[SK[f[0]]][1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>+e[0])}
 function fchips(){const h=`<select class="sektor" onchange="fsel(+this.value)"><option value="-1" ${fs<0?"selected":""}>Tüm sektörler</option>${SK.map((s,i)=>`<option value="${i}" ${fs==i?"selected":""}>${s}</option>`).join("")}</select>`;$("fs").innerHTML=h;$("fs2").innerHTML=h}
 function fsel(i){fs=i;fchips();rf()}
-function rf(){const R=+$("rad3").value,q=($("fq").value||"").toLowerCase();
+function rf(){const R=STEPS[+$("rad3").value],q=($("fq").value||"").toLowerCase();
  const rows=FR.map((f,i)=>({f,i,d:hv(lat,lng,f[4],f[5])})).filter(r=>r.d<=R&&(fs<0||r.f[0]==fs)&&r.f[1].toLowerCase().includes(q)).sort((a,b)=>a.d-b.d);window._rb=rows;window._R=R;rcount();
  $("fl").innerHTML=rows.map(({f,i,d})=>{const t=topS(f),dg=f[3].replace(/\D/g,""),mob=/^905/.test(dg);
   return `<div class="sec"><span class="sc">${d.toFixed(1)} km</span><b>${esc(f[1])}</b><div class="sub" style="margin:2px 0">${esc(SK[f[0]])} · ${esc(f[2])}</div>
   <div class="tags">${t.map(h=>`<span class="tag ${sel.has(h)?"h":""}">${S[h]}</span>`).join("")}</div>
-  <div class="row"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[1])}&query_place_id=${f[6]}" target="_blank" rel="noopener"><button class="g">🗺️ Harita</button></a>${f[3]?`<a href="tel:${dg.length?"+"+dg:""}"><button class="g">📞 Ara</button></a>`:""}${mob?`<a href="https://wa.me/${dg}?text=${encodeURIComponent(T[t[0]])}" target="_blank" rel="noopener"><button class="g">💬 Teklif</button></a>`:""}<button onclick="fa(${i})">➕ Takibe ekle</button></div></div>`}).join("")||`<div class="sub">Bu yarıçapta firma yok. Yarıçapı büyüt.</div>`}
+  <div class="row"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[1]+(f[6]?"":" "+f[4]+","+f[5]))}${f[6]?"&query_place_id="+f[6]:""}" target="_blank" rel="noopener"><button class="g">🗺️ Harita</button></a>${f[3]?`<a href="tel:${dg.length?"+"+dg:""}"><button class="g">📞 Ara</button></a>`:""}${mob?`<a href="https://wa.me/${dg}?text=${encodeURIComponent(T[t[0]])}" target="_blank" rel="noopener"><button class="g">💬 Teklif</button></a>`:""}<button onclick="fa(${i})">➕ Takibe ekle</button></div></div>`}).join("")||`<div class="sub">Bu yarıçapta firma yok. Yarıçapı büyüt.</div>`}
 function fa(i){const f=FR[i];if(leads.some(l=>l.n==f[1])){alert2("Zaten takipte");return}leads.unshift({n:f[1],ph:f[3],sv:topS(f).map(h=>S[h]).join(", "),st:"Yeni",nt:SK[f[0]]+" · "+f[2]});save();rl();alert2("Takibe eklendi")}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function us(i,v){leads[i].st=v;save()}
@@ -343,9 +344,9 @@ async function gmCheck(){await gmStart();if(!gm.mcp)return;
  try{const r=await gm.mcp.callTool("Gmail","search_threads",{query:gm.q,pageSize:20,view:"THREAD_VIEW_SUMMARY"},{cache:{refresh:true}});gmOn({type:"data",result:r})}catch(e){gmErr(e)}}
 $("gmq").value=gm.q;
 (async()=>{try{if(!window.claude)return;const pm=await claude.use("permissions");if(pm&&await pm.state("mcp:Gmail")==="granted")gmStart()}catch(e){}})();
-function rcount(){const rows=window._rb||[];$("rn").textContent=rows.length+" firma · "+window._R+" km";$("radR").value=window._R;$("radRv").textContent=window._R;if(window._sel!=null&&!rows.some(r=>r.i==window._sel))window._sel=null;rinfo()}
+function rcount(){const rows=window._rb||[];$("rn").textContent=rows.length+" firma · "+window._R+" km";$("radR").value=STEPS.indexOf(window._R);$("radRv").textContent=window._R;if(window._sel!=null&&!rows.some(r=>r.i==window._sel))window._sel=null;rinfo()}
 function rinfo(){const r=(window._rb||[]).find(x=>x.i==window._sel);
- $("ri").innerHTML=r?`<b>${esc(r.f[1])}</b><br><span style="opacity:.8">${esc(SK[r.f[0]])} · ${esc(r.f[2])} · ${r.d.toFixed(1)} km</span><div class="row"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.f[1])}&query_place_id=${r.f[6]}" target="_blank" rel="noopener"><button class="g">🗺️ Harita</button></a><button onclick="fa(${r.i})">➕ Takibe ekle</button></div>`:"Bir noktaya dokun, firma bilgisi burada açılsın."}
+ $("ri").innerHTML=r?`<b>${esc(r.f[1])}</b><br><span style="opacity:.8">${esc(SK[r.f[0]])} · ${esc(r.f[2])} · ${r.d.toFixed(1)} km</span><div class="row"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.f[1]+(r.f[6]?"":" "+r.f[4]+","+r.f[5]))}${r.f[6]?"&query_place_id="+r.f[6]:""}" target="_blank" rel="noopener"><button class="g">🗺️ Harita</button></a><button onclick="fa(${r.i})">➕ Takibe ekle</button></div>`:"Bir noktaya dokun, firma bilgisi burada açılsın."}
 (function(){
  const cv=$("rd"),cx=cv.getContext("2d"),TAU=Math.PI*2,RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
  let W=0,ang=0,last=0,pts=[],lastCyc=-1,lastBeep=0;
@@ -401,12 +402,16 @@ if(window.Android&&Android.getFeeds){(function(){
  $("p4").innerHTML=`<div class="box"><h2>📥 Talep gelen kutusu</h2>
  <div class="sub">google.com/alerts adresinde uyarı oluştururken "Seçenekleri göster" > "Teslim yeri: RSS feed" seç; oluşan RSS linkini buraya ekle. Uygulama kapalıyken de yaklaşık 15 dakikada bir kontrol edilir ve yeni haber için bildirim gelir.</div>
  <div class="row"><input id="rssu" placeholder="https://www.google.com/alerts/feeds/..." style="flex:1;min-width:200px"><button onclick="rssAdd()">Ekle</button></div>
+ <div id="rssm" class="sub" style="margin:6px 0 0;color:#fca5a5"></div>
  <div id="rssf" style="margin-top:8px"></div>
  <div class="row" style="margin-top:8px"><button onclick="gmCheck()">🔄 Şimdi kontrol et</button><button class="g" onclick="gmSeen()">✓ Hepsini gördüm</button></div>
  <div class="sub" id="gms" style="margin:8px 0 0">Henüz kontrol edilmedi.</div></div><div id="gl"></div>`;
  const fcb={};
  window.__fcb=function(id,ok,t){const f=fcb[id];delete fcb[id];if(f)f(ok,t)};
- function get(u){return new Promise(r=>{const id=Math.random().toString(36).slice(2);fcb[id]=(ok,t)=>r(ok?t:null);Android.fetchText(id,u)})}
+ let lastErr="";
+ function rssMsg(t,good){const e=$("rssm");e.style.color=good?"#86efac":"#fca5a5";e.textContent=t}
+ function get(u){return new Promise(r=>{const id=Math.random().toString(36).slice(2);fcb[id]=(ok,t)=>{if(!ok)lastErr=String(t);r(ok?t:null)};Android.fetchText(id,u)})}
+ window.apkGet=get;window.apkErr=()=>lastErr;
  function feeds(){return(Android.getFeeds()||"").split("\n").filter(Boolean)}
  function host(h){try{return new URL(h).hostname.replace(/^www\./,"")}catch(e){return""}}
  function parse(x){const d=new DOMParser().parseFromString(x,"text/xml");return[...d.getElementsByTagName("entry")].map(e=>{
@@ -417,8 +422,15 @@ if(window.Android&&Android.getFeeds){(function(){
   const tt=new DOMParser().parseFromString(g("title"),"text/html").body.textContent;
   return{id:g("id")||h||tt,title:tt,link:h,pub:g("published")||g("updated")}})}
  function list(){$("rssf").innerHTML=feeds().map((u,i)=>`<div class="sub" style="margin:2px 0;word-break:break-all">${esc(u.slice(FP.length,FP.length+24))}… <button class="g" style="padding:2px 8px" onclick="rssRm(${i})">✕</button></div>`).join("")||`<div class="sub">Henüz RSS linki eklenmedi.</div>`}
- window.rssAdd=function(){const v=$("rssu").value.trim();if(!v.startsWith(FP)){gmMsg("Link "+FP+" ile başlamalı.");return}
-  const f=feeds();if(f.includes(v)){gmMsg("Bu link zaten ekli.");return}f.push(v);Android.setFeeds(f.join("\n"));$("rssu").value="";list();gmCheck()};
+ window.rssAdd=function(){
+  const m=$("rssu").value.match(/https?:\/\/(?:www\.)?google\.[a-z.]+\/alerts\/feeds\/[\w\-\/]+/i);
+  if(!m){rssMsg("RSS adresi bulunamadı. google.com/alerts/feeds/ ile başlayan adresi yapıştır.");return}
+  const v=FP+m[0].split("/alerts/feeds/")[1];
+  const f=feeds();if(f.includes(v)){rssMsg("Bu link zaten ekli.");return}
+  if(f.length>=30){rssMsg("En fazla 30 RSS linki eklenebilir.");return}
+  f.push(v);Android.setFeeds(f.join("\n"));
+  if(feeds().length!=f.length){rssMsg("Link kaydedilemedi.");return}
+  $("rssu").value="";rssMsg("✓ Link eklendi, kontrol ediliyor…",true);list();gmCheck()};
  window.rssRm=function(i){const f=feeds();f.splice(i,1);Android.setFeeds(f.join("\n"));list();gmCheck()};
  window.gmDraw=function(){
   const rows=gm.ths.map(t=>{const m=t.messages[0];return{t,m,dn:m.sender,nw:!seen.has(t.id),d:m.date?new Date(m.date).toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"",u:t.viewUrl}});
@@ -436,9 +448,56 @@ if(window.Android&&Android.getFeeds){(function(){
   const th=all.slice(0,40).map(i=>({id:i.id,viewUrl:i.link,messages:[{subject:i.title,snippet:"",sender:host(i.link),date:i.pub}]})),ids=th.map(t=>t.id);
   if(!gm.first&&ids.some(id=>!gm.known.has(id)&&!seen.has(id)))alert2("🔔 Yeni talep haberi geldi");
   gm.known=new Set(ids);gm.first=false;gm.ths=th;gm.st="ok";
+  if(fail&&lastErr)rssMsg("Okunamadı: "+lastErr);else if(!fail)rssMsg("");
   gmMsg((fail?fail+" kaynak okunamadı · ":"")+"Son kontrol: "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));gmDraw()
  }finally{busy=false}};
  list();if(feeds().length)gmCheck();setInterval(()=>{if(feeds().length)gmCheck()},120000);
+})()}
+</script>
+<script>
+if(window.Android&&window.apkGet){(function(){
+ const CITY={"Adana":[37.0,35.32],"Adıyaman":[37.76,38.28],"Afyonkarahisar":[38.76,30.54],"Ağrı":[39.72,43.05],"Aksaray":[38.37,34.03],"Amasya":[40.65,35.83],"Ankara":[39.93,32.86],"Antalya":[36.9,30.7],"Ardahan":[41.11,42.7],"Artvin":[41.18,41.82],"Aydın":[37.85,27.84],"Balıkesir":[39.65,27.89],"Bartın":[41.64,32.34],"Batman":[37.88,41.13],"Bayburt":[40.26,40.23],"Bilecik":[40.14,29.98],"Bingöl":[38.88,40.5],"Bitlis":[38.4,42.11],"Bolu":[40.73,31.61],"Burdur":[37.72,30.29],"Bursa":[40.18,29.06],"Çanakkale":[40.15,26.41],"Çankırı":[40.6,33.62],"Çorum":[40.55,34.95],"Denizli":[37.78,29.09],"Diyarbakır":[37.91,40.24],"Düzce":[40.84,31.16],"Edirne":[41.68,26.56],"Elazığ":[38.67,39.22],"Erzincan":[39.75,39.49],"Erzurum":[39.9,41.27],"Eskişehir":[39.78,30.52],"Gaziantep":[37.07,37.38],"Giresun":[40.91,38.39],"Gümüşhane":[40.46,39.48],"Hakkâri":[37.58,43.74],"Hatay":[36.4,36.35],"Iğdır":[39.92,44.05],"Isparta":[37.76,30.55],"İstanbul":[41.01,28.98],"İzmir":[38.42,27.14],"Kahramanmaraş":[37.58,36.94],"Karabük":[41.2,32.62],"Karaman":[37.18,33.22],"Kars":[40.6,43.1],"Kastamonu":[41.38,33.78],"Kayseri":[38.72,35.49],"Kilis":[36.72,37.12],"Kırıkkale":[39.85,33.52],"Kırklareli":[41.73,27.22],"Kırşehir":[39.15,34.17],"Kocaeli":[40.77,29.94],"Konya":[37.87,32.48],"Kütahya":[39.42,29.98],"Malatya":[38.35,38.31],"Manisa":[38.61,27.43],"Mardin":[37.31,40.74],"Mersin":[36.8,34.64],"Muğla":[37.22,28.36],"Muş":[38.74,41.49],"Nevşehir":[38.62,34.71],"Niğde":[37.97,34.68],"Ordu":[40.98,37.88],"Osmaniye":[37.07,36.25],"Rize":[41.02,40.52],"Sakarya":[40.69,30.44],"Samsun":[41.29,36.33],"Siirt":[37.93,41.94],"Sinop":[42.03,35.15],"Sivas":[39.75,37.02],"Şanlıurfa":[37.16,38.79],"Şırnak":[37.52,42.46],"Tekirdağ":[40.98,27.51],"Tokat":[40.31,36.55],"Trabzon":[41.0,39.72],"Tunceli":[39.11,39.55],"Uşak":[38.68,29.41],"Van":[38.49,43.38],"Yalova":[40.65,29.27],"Yozgat":[39.82,34.81],"Zonguldak":[41.45,31.79]};
+ const TAGS=[null,
+  [["amenity","restaurant|cafe|fast_food"]],
+  [["shop","hairdresser|beauty"]],
+  [["shop","supermarket|convenience|deli|greengrocer|butcher|bakery"]],
+  [["office","estate_agent"]],
+  [["office","construction_company"],["craft","builder"]],
+  [["shop","furniture|interior_decoration|carpet|curtain|kitchen"]],
+  [["shop","car|car_repair|tyres|car_parts"]],
+  [["amenity","clinic|dentist|doctors"],["healthcare","dentist|clinic"]],
+  [["amenity","school|kindergarten|language_school|driving_school|music_school|college"]],
+  [["man_made","works"],["craft","carpenter|metal_construction|welder|blacksmith|tailor|shoemaker|upholsterer|printer"]],
+  [["office","lawyer|accountant|tax_advisor|notary"]],
+  [["amenity","pharmacy"],["shop","optician"]],
+  [["leisure","fitness_centre|sports_centre"]],
+  [["shop","wholesale|trade"]],
+  [["shop","mall|department_store"]]];
+ const fsEl=$("fs");
+ fsEl.insertAdjacentHTML("beforebegin",'<div style="margin-top:10px"><select id="city" class="sektor" onchange="cityPick(this.value)"><option value="">📍 Şehir seç (Türkiye)</option>'+Object.keys(CITY).map(c=>'<option>'+c+'</option>').join("")+'</select></div>');
+ fsEl.insertAdjacentHTML("afterend",'<div class="row" style="margin-top:8px"><button onclick="liveSearch()">🔎 Bu menzilde ara</button></div><div class="sub" id="lsm" style="margin:6px 0 0">Bir sektör seçince o sektörün firmaları seçili konumun çevresinde aranır.</div>');
+ function lsm(t){$("lsm").textContent=t}
+ function phone(t){const v=String(t.phone||t["contact:phone"]||t["contact:mobile"]||"").split(";")[0];let d=v.replace(/\D/g,"");if(!d)return"";if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="90"+d.slice(1);else if(d.length==10)d="90"+d;return"+"+d}
+ function addr(t){if(t["addr:full"])return t["addr:full"];const a=[((t["addr:street"]||"")+" "+(t["addr:housenumber"]||"")).trim(),t["addr:suburb"]||t["addr:neighbourhood"]||t["addr:district"]||"",t["addr:city"]||""].filter(Boolean).join(", ");return a||"Adres bilgisi yok"}
+ let busy=false;
+ window.cityPick=function(n){const c=CITY[n];if(!c)return;lat=c[0];lng=c[1];$("ll").value=lat.toFixed(5)+", "+lng.toFixed(5);$("locinfo").textContent=n+" merkezi seçildi.";rf();if(fs>=0)liveSearch()};
+ window.liveSearch=async function(){
+  if(busy)return;
+  if(fs<0){lsm("Önce bir sektör seç.");return}
+  const tg=TAGS[fs];if(!tg){lsm("Bu sektör için canlı arama yok; sadece örnek listede görünür.");return}
+  const R=STEPS[+$("rad3").value],m=Math.round(R*1000);
+  const q="[out:json][timeout:50];("+tg.map(x=>'nwr["'+x[0]+'"~"^('+x[1]+')$"]["name"](around:'+m+","+lat+","+lng+");").join("")+");out center tags 400;";
+  busy=true;lsm("Aranıyor… ("+R+" km; geniş menzilde 1 dakikaya kadar sürebilir)");
+  const t=await apkGet("https://overpass-api.de/api/interpreter?data="+encodeURIComponent(q));
+  busy=false;
+  if(t==null){lsm("Arama başarısız: "+String(apkErr()).slice(0,80)+". Menzili küçültüp tekrar dene.");return}
+  let j;try{j=JSON.parse(t)}catch(e){lsm("Sunucu yoğun, biraz sonra tekrar dene.");return}
+  if(j.remark&&/error|timeout/i.test(j.remark)){lsm("Arama zaman aşımına uğradı; menzili küçült.");return}
+  const els=j.elements||[],have=new Set(FR.map(f=>f[1]+"|"+f[4].toFixed(4)+"|"+f[5].toFixed(4)));let add=0;
+  for(const e of els){const g=e.tags||{},la=e.lat!=null?e.lat:(e.center&&e.center.lat),lo=e.lon!=null?e.lon:(e.center&&e.center.lon);
+   if(la==null||lo==null||!g.name)continue;const k=g.name+"|"+la.toFixed(4)+"|"+lo.toFixed(4);if(have.has(k))continue;have.add(k);FR.push([fs,g.name,addr(g),phone(g),la,lo,""]);add++}
+  lsm(add+" yeni firma eklendi"+(els.length>=400?" (çok sonuç var; liste eksik olabilir, menzili küçült)":"")+" · veri: © OpenStreetMap katkıcıları");rf()};
+ const of=window.fsel;window.fsel=function(i){of(i);if(i>=0)liveSearch()};
 })()}
 </script>
 <script>

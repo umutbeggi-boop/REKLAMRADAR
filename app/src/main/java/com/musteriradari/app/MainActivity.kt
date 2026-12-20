@@ -57,7 +57,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun setFeeds(s: String) {
-            val clean = s.split("\n").map { it.trim() }.filter { Feeds.allowed(it) }.joinToString("\n")
+            val clean = s.split("\n").map { it.trim() }.filter { Feeds.allowed(it) }.take(30).joinToString("\n")
             sp().edit().putString("feeds", clean).apply()
             FeedWorker.runNow(applicationContext)
         }

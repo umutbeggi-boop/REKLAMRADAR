@@ -26,14 +26,19 @@ object Feeds {
 
     fun allowed(u: String) = u.startsWith(PREFIX)
 
+    private const val OVERPASS = "https://overpass-api.de/api/interpreter?data="
+
+    fun fetchOk(u: String) = allowed(u) || u.startsWith(OVERPASS)
+
     fun list(sp: SharedPreferences): List<String> =
         (sp.getString("feeds", "") ?: "").split("\n").map { it.trim() }.filter { allowed(it) }
 
     fun fetch(u: String): String {
-        require(allowed(u))
+        require(fetchOk(u))
         val c = URL(u).openConnection() as HttpURLConnection
         c.connectTimeout = 15000
-        c.readTimeout = 15000
+        c.readTimeout = if (allowed(u)) 15000 else 70000
+        c.setRequestProperty("User-Agent", "MusteriRadari/1.0 (Android)")
         try {
             return c.inputStream.bufferedReader().readText()
         } finally {
@@ -78,7 +83,7 @@ object Feeds {
         LinkedHashSet((sp.getString("seen", "") ?: "").split("\n").filter { it.isNotBlank() })
 
     fun saveSeen(sp: SharedPreferences, s: LinkedHashSet<String>) {
-        sp.edit().putString("seen", s.toList().takeLast(500).joinToString("\n")).apply()
+        sp.edit().putString("seen", s.toList().takeLast(2000).joinToString("\n")).apply()
     }
 
     fun baseKey(u: String) = "base_" + u.hashCode()
