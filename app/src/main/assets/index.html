@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Müşteri Radarı</title>
+<meta name="claude:search" content="Çevredeki işletmeleri tabela, reklam yönetimi, sosyal medya, kartvizit, katalog, branda ve dış cephe giydirme gibi hizmetlere göre sınıflandıran müşteri radarı paneli. Sektör seçip Google Haritalar’da aramak, teklif mesajı kopyalamak ve müşteri takibi yapmak için kullanılır. Koyu ve açık temada çalışır.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#06301a;--card:#0a4226;--tx:#e8fff0;--mut:#9ad8b3;--bd:#1f7a47;--ac:#047857;--ac2:#06331d;--ok:#86efac}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0a4a28 0%,#052a16 55%,#031a0e 100%) fixed;min-height:100vh;color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:820px;margin-inline:auto;padding:14px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:16px;margin:0 0 8px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px;font:inherit;min-width:0}
+input[type=range]{padding:0;flex:1}
+button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer}
+button.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.chip{display:inline-block;padding:6px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:13px;font-weight:500;margin:0 4px 6px 0;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.sec{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--card)}
+.sec b{font-size:15px}.tags{margin:6px 0}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--ac2);color:var(--ac);margin:0 3px 3px 0}
+.tag.h{font-weight:700}
+.sc{float:right;font-size:12px;color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1}
+.hid{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}
+a{color:var(--ac)}
+.st-Kazanıldı{color:var(--ok);font-weight:700}
+
+.hero{position:relative;overflow:hidden;border-radius:14px;margin-bottom:12px;padding:14px 14px 38px 14px;min-height:104px;background:linear-gradient(135deg,#031208,#0a2a16);border:1px solid #166534;color:#e6ffee}
+.hero h1{margin:0 0 2px;color:#e6ffee;position:relative;z-index:3}
+.hero .sub{color:#8fd9a8;margin:0;position:relative;z-index:3}
+.hero .grid{position:absolute;inset:0;background:linear-gradient(#22c55e14 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,#22c55e14 1px,transparent 1px) 0 0/18px 100%;z-index:0}
+.radar{position:absolute;left:14px;top:14px;width:64px;height:64px;z-index:2}
+.radar .disc{position:absolute;inset:0;border-radius:50%;border:1px solid #4ade80aa;background:repeating-radial-gradient(circle,transparent 0 10px,#22c55e44 10px 11px),radial-gradient(circle,#22c55e22,transparent 70%);overflow:hidden}
+.radar .disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#22c55e00 0deg,#22c55e00 250deg,#4ade80dd 360deg);animation:spin 2.4s linear infinite}
+.radar .disc::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#bbf7d0;box-shadow:0 0 8px #4ade80}
+.radar .rp{position:absolute;inset:0;border-radius:50%;border:2px solid #4ade80;opacity:0;animation:ripple 3.6s ease-out infinite}
+.radar .rp:nth-child(2){animation-delay:1.2s}.radar .rp:nth-child(3){animation-delay:2.4s}
+.scanline{position:absolute;top:0;bottom:0;left:0;width:70px;z-index:1;background:linear-gradient(90deg,transparent,#4ade8030 70%,#4ade8099 98%,#bbf7d0);animation:scan 4s linear infinite}
+.waves{position:absolute;left:0;right:0;bottom:0;height:30px;z-index:1;overflow:hidden}
+.waves svg{position:absolute;left:0;bottom:0;width:200%;height:30px;animation:wv 6s linear infinite}
+.waves svg+svg{height:24px;opacity:.55;animation-duration:9s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ripple{0%{transform:scale(.9);opacity:.8}100%{transform:scale(2.8);opacity:0}}
+@keyframes scan{0%{transform:translateX(-80px)}100%{transform:translateX(calc(100vw))}}
+@keyframes wv{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.radar .disc::before,.radar .rp,.scanline,.waves svg{animation:none}}
+select.sektor{width:100%;font-weight:600}
+
+.rbox{background:linear-gradient(160deg,#031208,#0a2a16);border:1px solid #166534;border-radius:14px;padding:12px;margin-bottom:12px;color:#d1fae5}
+.rbox h2{color:#e6ffee;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rbox h2 small{font-size:12px;font-weight:600;color:#4ade80}
+.rbox select,.rbox input[type=range]{background:#06200f;color:#e6ffee;border-color:#166534}
+.rbox input[type=range]{accent-color:#22c55e}
+#rd{display:block;width:100%;max-width:480px;aspect-ratio:1;margin:10px auto;touch-action:manipulation;cursor:crosshair}
+#ri{min-height:44px;font-size:13px;background:#06200f;border:1px solid #166534;border-radius:10px;padding:8px 10px}
+#ri button{padding:6px 10px;font-size:13px}
+#ri .row{margin-top:6px}
+
+button{background:linear-gradient(180deg,#059669,#065f46);border:1px solid #10b981;box-shadow:0 1px 6px #0006}
+button.g{background:#06331d;border:1px solid #1f7a47}
+.chip.on{background:#047857;border-color:#34d399}
+.tag{color:#6ee7b7}.tag.h{outline-color:#34d399!important}
+a{color:#6ee7b7}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="hero">
+<div class="grid"></div><div class="scanline"></div>
+<h1>📡 Müşteri Radarı</h1>
+<div class="sub">Çevrendeki hangi işletme tipi hangi hizmete ihtiyaç duyar? Seç, haritada ara, teklif gönder, takip et.</div>
+<div class="waves"><svg viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 15 Q25 2 50 15 T100 15 T150 15 T200 15 T250 15 T300 15 T350 15 T400 15 T450 15 T500 15 T550 15 T600 15 T650 15 T700 15 T750 15 T800 15 T850 15 T900 15 T950 15 T1000 15 T1050 15 T1100 15 T1150 15 T1200 15 V30 H0Z" fill="#22c55e" fill-opacity=".45"/></svg><svg viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 15 Q25 2 50 15 T100 15 T150 15 T200 15 T250 15 T300 15 T350 15 T400 15 T450 15 T500 15 T550 15 T600 15 T650 15 T700 15 T750 15 T800 15 T850 15 T900 15 T950 15 T1000 15 T1050 15 T1100 15 T1150 15 T1200 15 V30 H0Z" fill="#4ade80" fill-opacity=".5"/></svg></div>
+</div>
+
+<div class="rbox" id="rbox">
+<h2>🎯 Radar <small id="rn">0 firma</small><button class="g" id="snd" onclick="snd()" style="margin-left:auto;padding:6px 10px;font-size:13px">🔇 Ses kapalı</button></h2>
+<div id="fs2"></div>
+<div class="row" style="margin-top:8px"><label style="display:flex;gap:6px;align-items:center;flex:1;min-width:150px">Ping <select id="pks" style="flex:1" onchange="pick('p',this.value)"></select></label><label style="display:flex;gap:6px;align-items:center;flex:1;min-width:150px">Bip <select id="bks" style="flex:1" onchange="pick('b',this.value)"></select></label></div>
+<div class="row" style="margin-top:8px"><span>Menzil</span><input type="range" id="radR" min="1" max="15" value="8" oninput="$('rad3').value=this.value;$('rv3').textContent=this.value;rf()"><b><span id="radRv">8</span> km</b></div>
+<canvas id="rd"></canvas>
+<div id="ri">Bir noktaya dokun, firma bilgisi burada açılsın.</div>
+</div>
+
+<div class="tabs"><button id="t3" onclick="tab(3)">Firmalar</button><button id="t1" class="g" onclick="tab(1)">Radar</button><button id="t2" class="g" onclick="tab(2)">Takip (<span id="cnt">0</span>)<span id="nw"></span></button><button id="t4" class="g" onclick="tab(4)">Gelen<span id="gn"></span></button></div>
+
+<div id="p3">
+<div class="box">
+<h2>Çevrendeki firmalar</h2>
+<div class="row"><button onclick="loc()">📍 Konumumu al</button><input id="fq" placeholder="Firma ara…" oninput="rf()" style="flex:1;min-width:120px"></div>
+<div class="row" style="margin-top:8px"><span>Yarıçap</span><input type="range" id="rad3" min="1" max="15" value="8" oninput="rv3.textContent=this.value;rf()"><b><span id="rv3">8</span> km</b></div>
+<div id="fs" style="margin-top:10px"></div>
+<div class="sub" style="margin:0">Varsayılan konum Esenyurt. Farklı konum için Radar sekmesindeki Konum kutusuna koordinat yapıştır.</div>
+</div>
+<div id="fl"></div>
+<div class="sub">Firma bilgileri Google Haritalar’dan alınmıştır; telefon ve çalışma saatleri değişmiş olabilir.</div>
+</div>
+<div id="p1" class="hid">
+<div class="box">
+<h2>Konum</h2>
+<div class="row">
+<button onclick="loc()">📍 Konumumu al</button>
+<input id="ll" placeholder="enlem, boylam" style="flex:1;min-width:150px">
+<button class="g" onclick="setLL()">Uygula</button>
+</div>
+<div class="sub" id="locinfo" style="margin:8px 0 0">Varsayılan: Esenyurt. Konum izni çalışmazsa koordinatı Google Haritalar’dan kopyalayıp yapıştır.</div>
+<div class="row" style="margin-top:8px"><span>Yarıçap</span><input type="range" id="rad" min="1" max="15" value="8" oninput="rv.textContent=this.value"><b><span id="rv">8</span> km</b></div>
+</div>
+
+<div class="box">
+<h2>Sunduğun hizmetler</h2>
+<div id="svc"></div>
+<div class="sub" style="margin:0">Seçtiklerine en çok ihtiyaç duyan sektörler üstte sıralanır. Hiçbiri seçili değilse hepsi gösterilir.</div>
+</div>
+
+<div id="list"></div>
+</div>
+
+<div id="p4" class="hid">
+<div class="box">
+<h2>📥 Talep gelen kutusu</h2>
+<div class="sub">Gmail'ine düşen Google Uyarıları ve talep/teklif e-postaları burada listelenir. Sayfa açıkken 2 dakikada bir kontrol edilir; yeni e-posta gelirse ses çalar ve 🔔 yanar.</div>
+<div class="row"><button onclick="gmCheck()">🔄 Şimdi kontrol et</button><button class="g" onclick="gmSeen()">✓ Hepsini gördüm</button></div>
+<div class="sub" id="gms" style="margin:8px 0 0">Henüz kontrol edilmedi.</div>
+<div class="row" style="margin-top:8px"><input id="gmq" style="flex:1;min-width:200px" oninput="gmQ(this.value)" placeholder="Gmail arama"><button class="g" onclick="gmReset()">Varsayılan</button></div>
+<div class="sub" style="margin:6px 0 0">Aramayı değiştirdiysen "Şimdi kontrol et"e dokun.</div>
+</div>
+<div id="gl"></div>
+</div>
+<div id="p2" class="hid">
+<div class="box">
+<h2>📲 Talep hattın</h2>
+<div class="sub">Firmalar bu linke ya da QR'a dokunup hazır formla sana WhatsApp'tan yazar. Gelen mesajı panele ekleyince 🔔 yanar.</div>
+<div class="row"><input id="wanum" placeholder="WhatsApp numaran (05xx xxx xx xx)" inputmode="tel" style="flex:1;min-width:160px" oninput="waSet(this.value)"></div>
+<div id="wal" class="sub" style="word-break:break-all;margin:8px 0"></div>
+<div class="row"><button onclick="waCopy()">🔗 Linki kopyala</button><button class="g" onclick="waQR()">▦ QR göster</button><span class="sub" id="wam2" style="margin:0"></span></div>
+<div id="waq" style="margin-top:10px"></div>
+</div>
+<div class="box">
+<h2>🔔 Gelen WhatsApp talebini ekle</h2>
+<div class="sub">WhatsApp’a düşen “YENİ TALEP” mesajını kopyalayıp buraya yapıştır; panele müşteri olarak eklenir.</div>
+<textarea id="wa" rows="4" style="width:100%" placeholder="YENİ TALEP&#10;İşletme: ..."></textarea>
+<div class="row" style="margin-top:8px"><button onclick="pasteLead()">Talebi panele ekle</button><button class="g" onclick="clipLead()">📋 Panodan ekle</button><span class="sub" id="wam" style="margin:0"></span></div>
+</div>
+<div class="box">
+<h2>Müşteri ekle</h2>
+<div class="row">
+<input id="n" placeholder="İşletme adı" style="flex:2;min-width:140px">
+<input id="ph" placeholder="Telefon" style="flex:1;min-width:110px">
+<select id="sv"></select>
+<select id="stt"><option>Yeni</option><option>Arandı</option><option>Teklif verildi</option><option>Kazanıldı</option><option>Kaybedildi</option></select>
+</div>
+<div class="row" style="margin-top:8px"><input id="nt" placeholder="Not (adres, ne istiyor…)" style="flex:1"><button onclick="add()">Ekle</button></div>
+</div>
+<div class="box wrap"><table><thead><tr><th>İşletme</th><th>Hizmet</th><th>Durum</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+<div class="row" style="margin-top:10px"><button class="g" onclick="csv()">CSV indir</button></div></div>
+</div>
+
+<script>
+const S=["Tabela","Google Ads","Facebook/Instagram Reklam","Sosyal Medya Yönetimi","Kartvizit","Teknik Çizim","3D Tasarım","Broşür","Katalog","Dış Cephe Giydirme","Vinil / Branda","Pankart"];
+const M={ // sektör: [arama, {hizmet:puan}]
+"Yeni açılan işyerleri":["yeni açılan işyeri",{0:3,10:3,11:3,4:3,9:2,3:2}],
+"Restoran / Kafe":["restoran kafe",{0:3,3:3,2:2,7:2,10:2,1:2,9:2}],
+"Kuaför / Güzellik merkezi":["kuaför güzellik salonu",{3:3,2:3,0:2,4:2,1:2,10:1}],
+"Market / Bakkal / Şarküteri":["market bakkal",{11:3,7:3,0:2,10:2}],
+"Emlak ofisi":["emlak ofisi",{1:3,2:3,7:3,4:3,0:2,10:2,3:2}],
+"İnşaat / Müteahhit":["inşaat müteahhitlik firması",{11:3,10:3,5:3,6:3,8:2,7:2,9:2}],
+"Mobilya / Dekorasyon":["mobilya dekorasyon mağazası",{6:3,8:3,3:3,1:2,0:2}],
+"Oto servis / Galeri":["oto servis oto galeri",{0:3,10:3,1:2,2:2,4:2}],
+"Klinik / Diş / Estetik":["diş kliniği estetik klinik",{1:3,3:3,2:3,0:2,7:2}],
+"Okul / Kurs / Etüt":["özel kurs etüt merkezi",{11:3,7:3,2:3,1:2,10:2,3:2}],
+"Fabrika / Atölye / İmalat":["fabrika atölye imalat",{8:3,5:3,6:2,4:2,0:2,9:2}],
+"Avukat / Mali müşavir":["avukatlık bürosu mali müşavir",{4:3,1:3,0:2,3:1}],
+"Eczane / Optik":["eczane optik",{0:3,9:2,10:2}],
+"Spor salonu / Pilates":["spor salonu pilates",{11:3,2:3,3:3,10:2,7:2,0:2}],
+"Toptan / Ambalaj / Ticaret":["toptan ambalaj firması",{8:3,5:2,1:2,4:2}],
+"AVM / Çarşı dükkanları":["avm çarşı mağazalar",{9:3,0:3,10:3}]
+};
+const T={0:"Merhaba, işletmenizin tabelasını yenilemek/yeni tabela yapmak isterseniz ücretsiz keşif ve fiyat teklifi sunabiliriz.",1:"Merhaba, Google’da çevrenizdeki müşterilerin sizi bulması için Google Ads yönetimi yapıyoruz. Ücretsiz mini analiz gönderebilirim.",2:"Merhaba, Facebook/Instagram reklamlarıyla bölgenizdeki müşterilere ulaşmanızı sağlıyoruz. Küçük bütçeyle deneme kurgusu önerebilirim.",3:"Merhaba, sosyal medya hesaplarınızı (içerik, tasarım, paylaşım) sizin için yönetiyoruz. Örnek çalışmalarımızı göndereyim mi?",4:"Merhaba, kurumsal kimliğinize uygun kartvizit tasarım ve baskı hizmeti veriyoruz. Ücretsiz tasarım taslağı hazırlayabilirim.",5:"Merhaba, ölçülü teknik çizim ve uygulama projesi hizmeti veriyoruz. Projenizi paylaşırsanız hızlıca teklif veririz.",6:"Merhaba, ürün/mekan için 3D tasarım ve görselleştirme yapıyoruz. Karar vermeden önce sonucu görmeniz için çalışma örneği paylaşabilirim.",7:"Merhaba, tanıtım broşürü tasarım ve baskısı yapıyoruz. Ücretsiz taslak hazırlayabilirim.",8:"Merhaba, ürünleriniz için profesyonel katalog tasarımı yapıyoruz. Referans katalog örneklerimi göndereyim mi?",9:"Merhaba, dükkan/bina dış cephe giydirme (kompozit, folyo, aydınlatma) işi yapıyoruz. Ücretsiz keşif için gün belirleyebilir miyiz?",10:"Merhaba, vinil ve branda baskı/uygulama hizmeti veriyoruz. Ölçü bilgisi yeterli, aynı gün teklif iletebilirim.",11:"Merhaba, kampanya ve duyurular için pankart/branda tasarım ve baskı yapıyoruz. Ölçü ve metni iletirseniz teklif hazırlayayım."};
+let lat=41.0343,lng=28.68,sel=new Set(),leads=[];
+const $=id=>document.getElementById(id);
+function tab(n){sw();if(n==4&&!gmUn)gmCheck();for(const i of[1,2,3,4]){$("p"+i).classList.toggle("hid",i!=n);$("t"+i).className=i==n?"":"g"}}
+function chips(){$("svc").innerHTML=S.map((s,i)=>`<span class="chip ${sel.has(i)?"on":""}" onclick="tg(${i})">${s}</span>`).join("");$("sv").innerHTML=S.map(s=>`<option>${s}</option>`).join("")}
+function tg(i){sel.has(i)?sel.delete(i):sel.add(i);chips();draw()}
+function score(o){let t=0;for(const k in o)if(!sel.size||sel.has(+k))t+=o[k];return t}
+function draw(){
+ const rows=Object.entries(M).map(([k,v])=>({k,q:v[0],o:v[1],s:score(v[1])})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s);
+ $("list").innerHTML=rows.map((r,i)=>{
+  const tags=Object.entries(r.o).sort((a,b)=>b[1]-a[1]).map(([h,p])=>`<span class="tag ${sel.has(+h)?"h":""}" style="${sel.has(+h)?"outline:1px solid var(--ac)":""}">${S[h]}${p==3?" ★":""}</span>`).join("");
+  const top=+Object.entries(r.o).filter(([h])=>!sel.size||sel.has(+h)).sort((a,b)=>b[1]-a[1])[0][0];
+  return `<div class="sec"><span class="sc">uygunluk ${r.s}</span><b>${r.k}</b><div class="tags">${tags}</div>
+  <div class="row"><button onclick="mp(${i},0)">🗺️ Haritada ara</button><button class="g" onclick="mp(${i},1)">🆕 Yeni açılanlar</button><button class="g" onclick="cp(${top})">💬 Mesaj kopyala</button></div></div>`}).join("");
+ window._rows=rows}
+function mp(i,n){const r=window._rows[i];const q=(n?"yeni açılan ":"")+r.q;window.open(`https://www.google.com/maps/search/${encodeURIComponent(q)}/@${lat},${lng},${Math.round(15-Math.log2(+$("rad").value||8)*1.0)}z`,"_blank","noopener")}
+function cp(h){const t=T[h];(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert2("Kopyalandı"),()=>{prompt2(t)})}
+function alert2(m){m=="Zaten takipte"?warn():chime();const e=document.createElement("div");e.textContent=m;e.style.cssText="position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;z-index:9";document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}
+function prompt2(t){const w=document.createElement("textarea");w.value=t;w.rows=4;w.style.cssText="width:100%;margin-top:8px";$("list").prepend(w);w.select()}
+function loc(){if(!navigator.geolocation){$("locinfo").textContent="Bu cihazda konum alınamadı; koordinatı elle yapıştır.";return}
+ navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lng=p.coords.longitude;$("ll").value=lat.toFixed(5)+", "+lng.toFixed(5);$("locinfo").textContent="Konum alındı.";rf()},()=>{$("locinfo").textContent="Konum izni verilmedi; koordinatı elle yapıştır."},{timeout:8000})}
+function setLL(){const m=$("ll").value.match(/(-?\d+[.,]\d+)\s*[,; ]\s*(-?\d+[.,]\d+)/);if(!m){$("locinfo").textContent="Biçim: 41.0343, 28.6800";return}lat=+m[1].replace(",",".");lng=+m[2].replace(",",".");$("locinfo").textContent="Konum güncellendi.";rf()}
+function save(){try{localStorage.setItem("mr_leads",JSON.stringify(leads))}catch(e){}}
+function load(){try{leads=JSON.parse(localStorage.getItem("mr_leads")||"[]")}catch(e){leads=[]}}
+function add(){const n=$("n").value.trim();if(!n)return;leads.unshift({n,ph:$("ph").value.trim(),sv:$("sv").value,st:$("stt").value,nt:$("nt").value.trim()});$("n").value=$("ph").value=$("nt").value="";save();rl()}
+function pasteLead(){const t=$("wa").value;const g=k=>{const m=t.match(new RegExp(k+":[ \\t]*(.*)"));return m?m[1].trim():""};const n=g("İşletme");if(!n){$("wam").textContent="İşletme satırı bulunamadı.";return}
+ leads.unshift({n,ph:g("Tel"),sv:g("Hizmet"),st:"Yeni",nt:[g("Yetkili"),g("Adres"),g("Not")].filter(Boolean).join(" · ")});$("wa").value="";$("wam").textContent="Eklendi ✓";chime();save();rl()}
+function rl(){$("cnt").textContent=leads.length;const nn=leads.filter(l=>l.st=="Yeni").length;$("nw").textContent=nn?" 🔔"+nn:"";$("tb").innerHTML=leads.map((l,i)=>`<tr><td><b>${esc(l.n)}</b><br>${l.ph?`<a href="tel:${esc(l.ph)}">${esc(l.ph)}</a> · <a href="https://wa.me/${esc(l.ph.replace(/\D/g,"").replace(/^0/,"90"))}" target="_blank" rel="noopener">WhatsApp</a>`:""}<br><span class="sub">${esc(l.nt)}</span></td><td>${esc(l.sv)}</td><td><select onchange="us(${i},this.value)">${["Yeni","Arandı","Teklif verildi","Kazanıldı","Kaybedildi"].map(s=>`<option ${s==l.st?"selected":""}>${s}</option>`).join("")}</select></td><td><button class="g" onclick="rm(${i})">✕</button></td></tr>`).join("")||`<tr><td colspan="4" class="sub">Henüz kayıt yok.</td></tr>`}
+const SK=Object.keys(M);let fs=-1;
+const FR=[
+[0,"Coffee House Esenyurt","Bağlarçeşme, 1109. Sk. 3/A","",41.03518,28.67888,"ChIJyfNIcwChyhQRb_8smi_VuxE"],
+[0,"Kupa Cafe Restaurant","Esenyurt İş Merkezi 2/A, 19 Mayıs Blv.","+90 212 596 12 13",41.03429,28.67906,"ChIJEydqAKygyhQRWAZKPrY5xo0"],
+[0,"Yemen Kahvesi Esenyurt","Zafer, Doğan Araslı Blv. 95-U","+90 538 257 31 11",41.02446,28.68524,"ChIJUWUAhwyhyhQRIvIystoiAlg"],
+[0,"Esen Garden Cafe Restaurant","Zafer, 167. Sk. No:10","+90 212 690 90 22",41.01033,28.68737,"ChIJgS4-UpCgyhQR3QFljX1ox94"],
+[0,"Meydan Cafe&Restaurant","Fatih, 19 Mayıs Blv. 3/C","+90 539 880 63 75",41.03392,28.67954,"ChIJL4r1q1lftRQRlt49ivbwmR0"],
+[0,"Luuma Esenyurt Meydan","Meydan, Ardıçlı sitesi","+90 553 594 70 94",41.04621,28.67478,"ChIJ4w3elXanyhQRKYY4m4eUu4c"],
+[1,"4K Hair Bayan Kuaförü","Bağlarçeşme, 1114. Sk. 7A","+90 543 358 96 44",41.03679,28.67826,"ChIJx16ARAChyhQRnl3xVBL4nsM"],
+[1,"Makeup Bayan Kuaförü","Üçevler, 926. Sk. 4/6","+90 534 822 11 67",41.02876,28.68108,"ChIJCQKjLUehyhQR45LHYFDy-8c"],
+[1,"Nova Güzellik Salonu","Sultaniye, 349. Sok Meydan Bina 2/12","+90 555 371 68 92",41.03421,28.68121,"ChIJHZqo0l2hyhQRYxT6bqXY0V4"],
+[1,"Eskule AVM Ekip Bayan Kuaförü","Yenikent, Doğan Araslı Blv. 75","+90 534 541 98 28",41.03451,28.67894,"ChIJGV7M1sOhyhQRyLFcBg3M4s0"],
+[1,"Ay Yıldız Güzellik Merkezi","Merkez Mh. 1103 Sk. Gediş İş Merkezi","+90 538 700 53 56",41.03499,28.67866,"ChIJz2e6OH6hyhQR_K_YYAYqQGI"],
+[2,"Elif Real Estate","Mehterçeşme, 1919. Sk. No:5","+90 533 314 20 06",41.01337,28.66633,"ChIJEXMdi-ZftRQR3YzSiOtWrKE"],
+[2,"Bizimev İnşaat & Emlak","Sultaniye","+90 505 069 34 76",41.03828,28.68433,"ChIJawKKo1KnyhQRJN1l47H6TtU"],
+[2,"Ateş Gayrimenkul Yatırım Danışmanlığı","Yeşilkent, Nazım Hikmet Blv. İnnovia 2","+90 212 999 70 19",41.02240,28.65607,"ChIJY4UIPd5ftRQRimLxBKco50A"],
+[2,"Semt Emlak","Üçevler, Bahçe Yolu Cd. G3 Blok","+90 532 067 71 43",41.02640,28.68208,"ChIJcWZOVSOhyhQRRDYeKiQM-AE"],
+[2,"Mucize Emlak","Güzelyurt, Mimar Sinan Cd. No:5","+90 545 198 59 00",41.01233,28.66602,"ChIJjVoICHdftRQRlZUhg3lCxCk"],
+[3,"Avcı İnşaat ve Arsa Ofisi","Bağlarçeşme, 1131. Sk. 11/A","+90 533 508 30 47",41.03897,28.67518,"ChIJT11ifSGnyhQRTs36RSoJk3U"],
+[3,"Fuar Yapı İnşaat A.Ş","Güzelyurt, Fatih Cd. 90/C","+90 530 610 07 26",41.00777,28.66419,"ChIJq0sNF2hftRQRE2ZVtqYW1IE"],
+[3,"Öner İnşaat","Fatih, 879. Sk. No:29","+90 212 596 73 95",41.02841,28.67357,"ChIJyz3ke6egyhQRiAyFilw7YCc"],
+[3,"Yıldız İnşaat Mimarlık","Sultaniye, 617. Sk. No:111","+90 541 495 81 58",41.03940,28.68838,"ChIJBwc184WhyhQRIrbjcZO8CeA"],
+[3,"İhsan Güven İnşaat","Bağlarçeşme, 19 Mayıs Blv. 4/F","+90 537 834 07 23",41.03450,28.67890,"ChIJx6K_-KugyhQRnqqiOy1omjM"],
+[4,"Seyyahhome Mobilya Cam Dekorasyon","Bağlarçeşme, Yaşar Kemal Cd. 30/A","+90 554 115 36 66",41.03363,28.67219,"ChIJLaYfvalftRQRH-Me2SlzEKg"],
+[4,"Mesut Dekor Mutfak Dolabı","İstiklal, Kıraç Sk. No:12/A","+90 545 311 56 02",41.03954,28.65100,"ChIJS4gVKwBftRQRvl-S5NaFOHc"],
+[4,"Merlin Ahşap Mobilya & Dekorasyon","Talatpaşa, 1033. Sk. A/2","+90 532 378 48 75",41.02121,28.67394,"ChIJiWT38J-gyhQRHm7eBLzGArc"],
+[4,"DE-KA Group Mobilya ve Mimarlık","Bağlarçeşme, 1116. Sk. 4A","+90 546 953 02 04",41.03784,28.67675,"ChIJo04WRTmhyhQRG4UH8rnXjPE"],
+[4,"Göker Mobilya İç Mimarlık","Çınar, Bağlar Çeşme Cad. 58/A","+90 545 884 39 90",41.03712,28.66683,"ChIJH7hsflZftRQR20kfhv3FAqQ"],
+[5,"Esenyurt Çözüm Özel Öğretim Kursu","Yenikent, Doğan Araslı Blv. 206","+90 555 881 84 08",41.03840,28.67869,"ChIJhXB34qihyhQRqZoIuzJlRzM"],
+[5,"Özel Esenyurt Acı Kurs Merkezi","Yenikent, Doğan Araslı Blv. 202","+90 505 084 67 92",41.03773,28.67902,"ChIJCyg5QZqhyhQRM2G9v6BDN1I"],
+[5,"Esenyurt Sekiz Oniki Kurs Merkezi","Bağlarçeşme, 19 Mayıs Blv. 12","+90 543 447 44 51",41.03397,28.67776,"ChIJU9SbZtChyhQRgtJfHz85BbE"],
+[5,"Esenyurt Final Özel Öğretim Kursu","Fatih, Doğan Araslı Blv. 117","+90 553 211 12 60",41.03581,28.67913,"ChIJu-cGk66gyhQRVzcKA-WBySA"],
+[5,"Esenyurt Olimpiyat Akademi","İnönü, Doğan Araslı Cad. 94","+90 546 620 12 07",41.02425,28.68586,"ChIJRcDFQLugyhQRlYJEuemkYck"]
+];
+function hv(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+function topS(f){return Object.entries(M[SK[f[0]]][1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>+e[0])}
+function fchips(){const h=`<select class="sektor" onchange="fsel(+this.value)"><option value="-1" ${fs<0?"selected":""}>Tüm sektörler</option>${SK.map((s,i)=>`<option value="${i}" ${fs==i?"selected":""}>${s}</option>`).join("")}</select>`;$("fs").innerHTML=h;$("fs2").innerHTML=h}
+function fsel(i){fs=i;fchips();rf()}
+function rf(){const R=+$("rad3").value,q=($("fq").value||"").toLowerCase();
+ const rows=FR.map((f,i)=>({f,i,d:hv(lat,lng,f[4],f[5])})).filter(r=>r.d<=R&&(fs<0||r.f[0]==fs)&&r.f[1].toLowerCase().includes(q)).sort((a,b)=>a.d-b.d);window._rb=rows;window._R=R;rcount();
+ $("fl").innerHTML=rows.map(({f,i,d})=>{const t=topS(f),dg=f[3].replace(/\D/g,""),mob=/^905/.test(dg);
+  return `<div class="sec"><span class="sc">${d.toFixed(1)} km</span><b>${esc(f[1])}</b><div class="sub" style="margin:2px 0">${esc(SK[f[0]])} · ${esc(f[2])}</div>
+  <div class="tags">${t.map(h=>`<span class="tag ${sel.has(h)?"h":""}">${S[h]}</span>`).join("")}</div>
+  <div class="row"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[1])}&query_place_id=${f[6]}" target="_blank" rel="noopener"><button class="g">🗺️ Harita</button></a>${f[3]?`<a href="tel:${dg.length?"+"+dg:""}"><button class="g">📞 Ara</button></a>`:""}${mob?`<a href="https://wa.me/${dg}?text=${encodeURIComponent(T[t[0]])}" target="_blank" rel="noopener"><button class="g">💬 Teklif</button></a>`:""}<button onclick="fa(${i})">➕ Takibe ekle</button></div></div>`}).join("")||`<div class="sub">Bu yarıçapta firma yok. Yarıçapı büyüt.</div>`}
+function fa(i){const f=FR[i];if(leads.some(l=>l.n==f[1])){alert2("Zaten takipte");return}leads.unshift({n:f[1],ph:f[3],sv:topS(f).map(h=>S[h]).join(", "),st:"Yeni",nt:SK[f[0]]+" · "+f[2]});save();rl();alert2("Takibe eklendi")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function us(i,v){leads[i].st=v;save()}
+function rm(i){leads.splice(i,1);save();rl()}
+function csv(){const r=[["İşletme","Telefon","Hizmet","Durum","Not"],...leads.map(l=>[l.n,l.ph,l.sv,l.st,l.nt])].map(a=>a.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")).join("\n");
+ const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,\uFEFF"+encodeURIComponent(r);a.download="musteriler.csv";a.click()}
+
+
+let AC=null,sndOn=false;
+function snd(q){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}}sndOn=!sndOn;if(sndOn&&AC.state==="suspended")AC.resume();$("snd").textContent=sndOn?"🔊 Ses açık":"🔇 Ses kapalı";if(sndOn&&!q)ping()}
+function tone(f0,f1,d,v,ty){if(!sndOn||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty||"sine";o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+const PS={"Sonar":()=>{tone(900,420,1.1,.12);tone(450,210,1.3,.05)},
+"Kristal çan":()=>{tone(1318,1318,1.4,.09);tone(1976,1976,1,.05);tone(2637,2637,.7,.03)},
+"Derin tambur":()=>{tone(140,45,.55,.22)},
+"Çift ping":()=>{tone(1000,700,.25,.1);setTimeout(()=>tone(1000,700,.25,.1),180)},
+"Su damlası":()=>{tone(1600,420,.35,.12)},
+"Elektronik":()=>{tone(220,1100,.5,.04,"sawtooth")},
+"Sessiz":()=>{}};
+const BS={"Klasik bip":()=>tone(1500,1500,.09,.05),
+"Çift bip":()=>{tone(1400,1400,.06,.05);setTimeout(()=>tone(1800,1800,.06,.05),80)},
+"Damla":()=>tone(1900,900,.12,.06),
+"Tık":()=>tone(900,900,.03,.03,"square"),
+"Zil":()=>{tone(2093,2093,.35,.04);tone(3136,3136,.25,.025)},
+"Sessiz":()=>{}};
+let pk="Sonar",bk="Klasik bip";
+try{const a=localStorage.getItem("mr_pk"),b=localStorage.getItem("mr_bk");if(PS[a])pk=a;if(BS[b])bk=b}catch(e){}
+function ping(){PS[pk]()}
+function beep(){BS[bk]()}
+function pick(k,v){if(k=="p")pk=v;else bk=v;try{localStorage.setItem(k=="p"?"mr_pk":"mr_bk",v)}catch(e){}if(!sndOn)snd(1);k=="p"?ping():beep()}
+$("pks").innerHTML=Object.keys(PS).map(n=>`<option ${n==pk?"selected":""}>${n}</option>`).join("");
+$("bks").innerHTML=Object.keys(BS).map(n=>`<option ${n==bk?"selected":""}>${n}</option>`).join("");
+function click(){tone(700,520,.05,.04)}
+function sw(){tone(380,760,.18,.05)}
+function lock(){tone(800,800,.08,.08);setTimeout(()=>tone(1250,1250,.12,.08),90)}
+function chime(){[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,f,.28,.07),i*90))}
+function warn(){tone(240,180,.25,.09)}
+let NB=null;
+function whoosh(){if(!sndOn||!AC)return;const t=AC.currentTime;if(!NB){const n=Math.floor(AC.sampleRate*1.2);NB=AC.createBuffer(1,n,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}
+ const s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type="bandpass";f.Q.value=3;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2200,t+1);
+ const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.3);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t)}
+let lastTk=0;
+document.addEventListener("click",e=>{if(e.target.closest("button:not(#snd), .chip"))click()});
+document.addEventListener("change",e=>{if(e.target.tagName=="SELECT"&&!/ks$/.test(e.target.id))click()});
+document.addEventListener("input",e=>{if(e.target.type=="range"){const n=Date.now();if(n-lastTk>90){lastTk=n;tone(1000,1000,.03,.03)}}});
+window._sel=null;
+let myWa="";try{myWa=localStorage.getItem("mr_wa")||""}catch(e){}
+const WT="YENİ TALEP\nİşletme: \nYetkili: \nTel: \nHizmet: \nAdres: \nNot: ";
+function waLink(){const d=myWa.replace(/\D/g,"").replace(/^0/,"90");return d.length>=11?"https://wa.me/"+d+"?text="+encodeURIComponent(WT):""}
+function waShow(){$("wal").textContent=waLink()||"Numaranı yazınca link burada çıkar.";$("waq").innerHTML="";$("wam2").textContent=""}
+function waSet(v){myWa=v.trim();try{localStorage.setItem("mr_wa",myWa)}catch(e){}waShow()}
+function waCopy(){const l=waLink();if(!l){$("wam2").textContent="Önce numaranı yaz.";return}(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>alert2("Kopyalandı"),()=>{$("wam2").textContent="Kopyalanamadı; linki yukarıdan seçip kopyala."})}
+function waQR(){const l=waLink(),b=$("waq");b.innerHTML="";if(!l){$("wam2").textContent="Önce numaranı yaz.";return}if(typeof QRCode==="undefined"){$("wam2").textContent="QR kütüphanesi yüklenemedi.";return}
+ const d=document.createElement("div");d.style.cssText="background:#fff;padding:12px;border-radius:12px;display:inline-block";b.appendChild(d);new QRCode(d,{text:l,width:200,height:200,correctLevel:QRCode.CorrectLevel.L})}
+function clipLead(){if(!navigator.clipboard||!navigator.clipboard.readText){$("wam").textContent="Bu cihazda pano okunamadı; kutuya yapıştır.";return}
+ navigator.clipboard.readText().then(t=>{if(!/İşletme:/.test(t)){$("wam").textContent="Panoda talep mesajı yok.";return}$("wa").value=t;pasteLead()},()=>{$("wam").textContent="Pano izni verilmedi; kutuya yapıştır."})}
+$("wanum").value=myWa;waShow();
+const GQ='(from:googlealerts-noreply@google.com OR subject:"YENİ TALEP" OR subject:talep OR subject:teklif) newer_than:14d';
+let gm={q:GQ,ths:[],first:true,known:new Set(),mcp:null},gmUn=null,seen=new Set();
+try{gm.q=localStorage.getItem("mr_gq")||GQ;seen=new Set(JSON.parse(localStorage.getItem("mr_seen")||"[]"))}catch(e){}
+function seenSave(){try{localStorage.setItem("mr_seen",JSON.stringify([...seen].slice(-300)))}catch(e){}}
+function gmMsg(t){$("gms").textContent=t}
+function gmQ(v){gm.q=v.trim()||GQ;try{localStorage.setItem("mr_gq",gm.q)}catch(e){}}
+function gmReset(){gm.q=GQ;$("gmq").value=GQ;try{localStorage.removeItem("mr_gq")}catch(e){}}
+function gmErr(e){const c=e&&e.code,m={needs_reauth:"Gmail oturumu bitmiş; claude.ai Ayarlar → Bağlayıcılar'dan Gmail'i yeniden bağla.",server_not_connected:"Gmail bağlı değil; claude.ai Ayarlar → Bağlayıcılar'dan bağla.",selection_required:"Birden fazla Gmail hesabı var; açılan pencereden birini seç.",not_in_manifest:"Gmail erişimine izin verilmedi; sayfayı yenileyip izin ver.",blocked_by_policy:"Gmail araması bu sayfada şu an kullanılamıyor.",approval_required:"Onay gerekiyor; 'Şimdi kontrol et'e dokunup izin ver.",server_unavailable:"Gmail şu an yanıt vermiyor; biraz sonra yeniden denenecek.",held_export:"Bu görünümde Gmail kullanılamıyor."};gmMsg(m[c]||"Gmail okunamadı ("+(c||"bilinmeyen hata")+").")}
+function gmDraw(){
+ const rows=gm.ths.map(t=>{const m=(t.messages&&t.messages[0])||{},dn=((m.addressDisplayNames||[]).find(a=>a.emailAddress==m.sender)||{}).displayName||m.sender||"";
+  return{t,m,dn,nw:!seen.has(t.id),d:m.date?new Date(m.date).toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"",u:typeof t.viewUrl=="string"&&t.viewUrl.startsWith("https://mail.google.com/")?t.viewUrl:""}});
+ window._gr=rows;
+ $("gl").innerHTML=rows.length?rows.map((r,i)=>`<div class="sec"><span class="sc">${esc(r.d)}</span><b>${r.nw?"🆕 ":""}${esc(r.m.subject||"(konu yok)")}</b><div class="sub" style="margin:2px 0">${esc(r.dn)}</div><div style="font-size:13px">${esc((r.m.snippet||"").slice(0,200))}</div><div class="row" style="margin-top:6px">${r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener"><button class="g">✉️ Gmail'de aç</button></a>`:""}<button onclick="gmAdd(${i})">➕ Takibe ekle</button></div></div>`).join(""):`<div class="sub">${gm.st=="ok"?"Bu aramaya uyan e-posta yok. Google Uyarıları kurduğunda burada görünür.":""}</div>`;
+ const un=rows.filter(r=>r.nw).length;$("gn").textContent=un?" 🔔"+un:""}
+function gmSeen(){gm.ths.forEach(t=>seen.add(t.id));seenSave();gmDraw()}
+function gmAdd(i){const r=window._gr[i];if(!r)return;const n=r.m.subject||"E-posta talebi";if(leads.some(l=>l.n==n)){alert2("Zaten takipte");return}leads.unshift({n,ph:"",sv:"",st:"Yeni",nt:(r.dn+" · "+(r.m.snippet||"")).slice(0,200)});save();rl();alert2("Takibe eklendi")}
+function gmOn(ev){
+ if(ev.type=="error"){gmErr(ev.error);return}
+ let p=ev.result.payload;if(typeof p=="string"){try{p=JSON.parse(p)}catch(e){p={}}}
+ const th=p&&Array.isArray(p.threads)?p.threads:[],ids=th.map(t=>t.id);
+ if(!gm.first&&ids.some(id=>!gm.known.has(id)&&!seen.has(id)))alert2("🔔 Yeni talep e-postası geldi");
+ gm.known=new Set(ids);gm.first=false;gm.ths=th;gm.st="ok";
+ gmMsg("Son kontrol: "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));gmDraw()}
+async function gmStart(){
+ if(gmUn){gmUn();gmUn=null}
+ let mcp=null;try{mcp=window.claude?await claude.use("mcp"):null}catch(e){}
+ gm.mcp=mcp;if(!mcp){gmMsg("Bu özellik yalnızca claude.ai içinde, Gmail bağlıyken çalışır.");return}
+ gmMsg("Kontrol ediliyor…");
+ try{gmUn=mcp.watchTool("Gmail","search_threads",{query:gm.q,pageSize:20,view:"THREAD_VIEW_SUMMARY"},gmOn,{refetchInterval:120000})}catch(e){gmErr(e)}}
+async function gmCheck(){await gmStart();if(!gm.mcp)return;
+ try{const r=await gm.mcp.callTool("Gmail","search_threads",{query:gm.q,pageSize:20,view:"THREAD_VIEW_SUMMARY"},{cache:{refresh:true}});gmOn({type:"data",result:r})}catch(e){gmErr(e)}}
+$("gmq").value=gm.q;
+(async()=>{try{if(!window.claude)return;const pm=await claude.use("permissions");if(pm&&await pm.state("mcp:Gmail")==="granted")gmStart()}catch(e){}})();
+function rcount(){const rows=window._rb||[];$("rn").textContent=rows.length+" firma · "+window._R+" km";$("radR").value=window._R;$("radRv").textContent=window._R;if(window._sel!=null&&!rows.some(r=>r.i==window._sel))window._sel=null;rinfo()}
+function rinfo(){const r=(window._rb||[]).find(x=>x.i==window._sel);
+ $("ri").innerHTML=r?`<b>${esc(r.f[1])}</b><br><span style="opacity:.8">${esc(SK[r.f[0]])} · ${esc(r.f[2])} · ${r.d.toFixed(1)} km</span><div class="row"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.f[1])}&query_place_id=${r.f[6]}" target="_blank" rel="noopener"><button class="g">🗺️ Harita</button></a><button onclick="fa(${r.i})">➕ Takibe ekle</button></div>`:"Bir noktaya dokun, firma bilgisi burada açılsın."}
+(function(){
+ const cv=$("rd"),cx=cv.getContext("2d"),TAU=Math.PI*2,RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ let W=0,ang=0,last=0,pts=[],lastCyc=-1,lastBeep=0;
+ function fit(){const d=window.devicePixelRatio||1;W=cv.clientWidth||300;cv.width=cv.height=Math.round(W*d);cx.setTransform(d,0,0,d,0,0)}
+ new ResizeObserver(fit).observe(cv);fit();
+ cv.addEventListener("pointerdown",e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=22;
+  for(const p of pts){const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p}}
+  window._sel=best?best.r.i:null;if(best)lock();rinfo()});
+ function frame(t){
+  const dt=Math.min((t-last)/1000,.1);last=t;if(!RM){const pa=ang;ang=(ang+dt*1.6)%TAU;if(ang<pa)whoosh()}
+  const s=W,c=s/2,R=c-20,Rk=window._R||8;
+  cx.clearRect(0,0,s,s);
+  const g=cx.createRadialGradient(c,c,0,c,c,R);g.addColorStop(0,"#0d4a24");g.addColorStop(1,"#03110a");
+  cx.fillStyle=g;cx.beginPath();cx.arc(c,c,R,0,TAU);cx.fill();
+  cx.strokeStyle="#22c55e66";cx.lineWidth=1;
+  for(let k=1;k<=4;k++){cx.beginPath();cx.arc(c,c,R*k/4,0,TAU);cx.stroke()}
+  cx.beginPath();cx.moveTo(c-R,c);cx.lineTo(c+R,c);cx.moveTo(c,c-R);cx.lineTo(c,c+R);cx.stroke();
+  cx.fillStyle="#86efac";cx.font="10px system-ui,sans-serif";cx.textAlign="left";
+  for(let k=1;k<=4;k++)cx.fillText(+(Rk*k/4).toFixed(1)+" km",c+4,c-R*k/4-3);
+  cx.textAlign="center";cx.font="bold 11px system-ui,sans-serif";cx.fillText("K",c,c-R-6);cx.fillText("G",c,c+R+14);cx.fillText("D",c+R+9,c+4);cx.fillText("B",c-R-9,c+4);
+  if(!RM){const P=2800,cyc=Math.floor(t/P);if(cyc!=lastCyc){lastCyc=cyc;ping()}
+   for(let k=0;k<2;k++){const ph=((t/P)+k/2)%1,rr=R*ph,al=(1-ph);
+    const rg=cx.createRadialGradient(c,c,Math.max(rr-30,0),c,c,rr+1);rg.addColorStop(0,"rgba(52,211,153,0)");rg.addColorStop(1,`rgba(52,211,153,${al*.35})`);
+    cx.fillStyle=rg;cx.beginPath();cx.arc(c,c,rr,0,TAU);cx.fill();
+    cx.strokeStyle=`rgba(167,243,208,${al*.9})`;cx.lineWidth=2+3*al;cx.beginPath();cx.arc(c,c,rr,0,TAU);cx.stroke()}}
+  if(!RM){const n=40,span=1.3;for(let i=0;i<n;i++){const a0=ang-span+i*span/n;cx.fillStyle=`rgba(74,222,128,${(i/n)*.4})`;cx.beginPath();cx.moveTo(c,c);cx.arc(c,c,R,a0,a0+span/n+.015);cx.closePath();cx.fill()}
+   cx.strokeStyle="#bbf7d0";cx.lineWidth=2;cx.beginPath();cx.moveTo(c,c);cx.lineTo(c+R*Math.cos(ang),c+R*Math.sin(ang));cx.stroke()}
+  const rows=window._rb||[];pts=[];
+  const kx=111.32*Math.cos(lat*Math.PI/180),ky=110.57;
+  for(const r of rows){
+   const x=c+((r.f[5]-lng)*kx/Rk)*R,y=c-((r.f[4]-lat)*ky/Rk)*R;
+   const ba=Math.atan2(y-c,x-c),age=RM?0:((ang-ba)%TAU+TAU)%TAU;
+   const al=Math.max(.3,1-age/TAU*.8),sel=r.i==window._sel;
+   if(!RM&&r._pa!=null&&age<r._pa-3&&t-lastBeep>70){lastBeep=t;beep()}r._pa=age;
+   pts.push({x,y,r});
+   if(age<.6){cx.strokeStyle=`rgba(187,247,208,${1-age/.6})`;cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,5+age*28,0,TAU);cx.stroke()}
+   cx.shadowColor="#4ade80";cx.shadowBlur=10*al;cx.fillStyle=`rgba(134,239,172,${al})`;
+   cx.beginPath();cx.arc(x,y,sel?6:4.5,0,TAU);cx.fill();cx.shadowBlur=0;
+   if(sel){cx.strokeStyle="#fff";cx.lineWidth=2;cx.beginPath();cx.arc(x,y,10,0,TAU);cx.stroke();
+    cx.font="bold 12px system-ui,sans-serif";cx.fillStyle="#fff";cx.textAlign=x>c?"right":"left";cx.fillText(r.f[1],x+(x>c?-14:14),y-12)}
+  }
+  const pu=(t/700)%1;cx.strokeStyle=`rgba(255,255,255,${.7-pu*.7})`;cx.lineWidth=1.5;cx.beginPath();cx.arc(c,c,4+pu*12,0,TAU);cx.stroke();
+  cx.fillStyle="#fff";cx.beginPath();cx.arc(c,c,3.5,0,TAU);cx.fill();
+  if(!rows.length){cx.fillStyle="#86efac";cx.font="13px system-ui,sans-serif";cx.textAlign="center";cx.fillText("Bu menzilde firma yok",c,c+R/2)}
+  requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+})();
+load();chips();draw();rl();fchips();rf();$("ll").value=lat+", "+lng;
+</script>
+<script>
+if(window.Android&&Android.getFeeds){(function(){
+ const FP="https://www.google.com/alerts/feeds/";
+ $("p4").innerHTML=`<div class="box"><h2>📥 Talep gelen kutusu</h2>
+ <div class="sub">google.com/alerts adresinde uyarı oluştururken "Seçenekleri göster" > "Teslim yeri: RSS feed" seç; oluşan RSS linkini buraya ekle. Uygulama kapalıyken de yaklaşık 15 dakikada bir kontrol edilir ve yeni haber için bildirim gelir.</div>
+ <div class="row"><input id="rssu" placeholder="https://www.google.com/alerts/feeds/..." style="flex:1;min-width:200px"><button onclick="rssAdd()">Ekle</button></div>
+ <div id="rssf" style="margin-top:8px"></div>
+ <div class="row" style="margin-top:8px"><button onclick="gmCheck()">🔄 Şimdi kontrol et</button><button class="g" onclick="gmSeen()">✓ Hepsini gördüm</button></div>
+ <div class="sub" id="gms" style="margin:8px 0 0">Henüz kontrol edilmedi.</div></div><div id="gl"></div>`;
+ const fcb={};
+ window.__fcb=function(id,ok,t){const f=fcb[id];delete fcb[id];if(f)f(ok,t)};
+ function get(u){return new Promise(r=>{const id=Math.random().toString(36).slice(2);fcb[id]=(ok,t)=>r(ok?t:null);Android.fetchText(id,u)})}
+ function feeds(){return(Android.getFeeds()||"").split("\n").filter(Boolean)}
+ function host(h){try{return new URL(h).hostname.replace(/^www\./,"")}catch(e){return""}}
+ function parse(x){const d=new DOMParser().parseFromString(x,"text/xml");return[...d.getElementsByTagName("entry")].map(e=>{
+  const g=n=>{const el=e.getElementsByTagName(n)[0];return el?el.textContent:""};
+  const lk=e.getElementsByTagName("link")[0];let h=lk?lk.getAttribute("href")||"":"";
+  try{const q=new URL(h).searchParams.get("url");if(q)h=q}catch(_){}
+  if(!/^https?:/.test(h))h="";
+  const tt=new DOMParser().parseFromString(g("title"),"text/html").body.textContent;
+  return{id:g("id")||h||tt,title:tt,link:h,pub:g("published")||g("updated")}})}
+ function list(){$("rssf").innerHTML=feeds().map((u,i)=>`<div class="sub" style="margin:2px 0;word-break:break-all">${esc(u.slice(FP.length,FP.length+24))}… <button class="g" style="padding:2px 8px" onclick="rssRm(${i})">✕</button></div>`).join("")||`<div class="sub">Henüz RSS linki eklenmedi.</div>`}
+ window.rssAdd=function(){const v=$("rssu").value.trim();if(!v.startsWith(FP)){gmMsg("Link "+FP+" ile başlamalı.");return}
+  const f=feeds();if(f.includes(v)){gmMsg("Bu link zaten ekli.");return}f.push(v);Android.setFeeds(f.join("\n"));$("rssu").value="";list();gmCheck()};
+ window.rssRm=function(i){const f=feeds();f.splice(i,1);Android.setFeeds(f.join("\n"));list();gmCheck()};
+ window.gmDraw=function(){
+  const rows=gm.ths.map(t=>{const m=t.messages[0];return{t,m,dn:m.sender,nw:!seen.has(t.id),d:m.date?new Date(m.date).toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"",u:t.viewUrl}});
+  window._gr=rows;
+  $("gl").innerHTML=rows.length?rows.map((r,i)=>`<div class="sec"><span class="sc">${esc(r.d)}</span><b>${r.nw?"🆕 ":""}${esc(r.m.subject||"(başlık yok)")}</b><div class="sub" style="margin:2px 0">${esc(r.dn)}</div><div class="row" style="margin-top:6px">${r.u?`<a href="${esc(r.u)}"><button class="g">🔗 Aç</button></a>`:""}<button onclick="gmAdd(${i})">➕ Takibe ekle</button></div></div>`).join(""):`<div class="sub">${gm.st=="ok"?"Bu uyarılardan henüz haber gelmedi.":""}</div>`;
+  const un=rows.filter(r=>r.nw).length;$("gn").textContent=un?" 🔔"+un:""};
+ let busy=false;
+ window.gmCheck=async function(){if(busy)return;busy=true;try{
+  const fs=feeds();list();
+  if(!fs.length){gm.ths=[];gmMsg("Önce bir RSS linki ekle.");gmDraw();return}
+  gmMsg("Kontrol ediliyor…");let all=[],fail=0;
+  for(const u of fs){const x=await get(u);if(x==null){fail++;continue}let it=[];try{it=parse(x)}catch(e){fail++;continue}
+   try{Android.markSeen(u,JSON.stringify(it.map(i=>i.id)))}catch(e){}all=all.concat(it)}
+  all.sort((a,b)=>String(b.pub).localeCompare(String(a.pub)));
+  const th=all.slice(0,40).map(i=>({id:i.id,viewUrl:i.link,messages:[{subject:i.title,snippet:"",sender:host(i.link),date:i.pub}]})),ids=th.map(t=>t.id);
+  if(!gm.first&&ids.some(id=>!gm.known.has(id)&&!seen.has(id)))alert2("🔔 Yeni talep haberi geldi");
+  gm.known=new Set(ids);gm.first=false;gm.ths=th;gm.st="ok";
+  gmMsg((fail?fail+" kaynak okunamadı · ":"")+"Son kontrol: "+new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));gmDraw()
+ }finally{busy=false}};
+ list();if(feeds().length)gmCheck();setInterval(()=>{if(feeds().length)gmCheck()},120000);
+})()}
+</script>
+<script>
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.href;
+ if(/^(https?:|tel:|mailto:)/.test(h)&&h.indexOf("https://appassets.androidplatform.net")!==0){e.preventDefault();if(window.Android)Android.open(h)}},true);
+window.open=function(u){if(u&&window.Android)Android.open(String(u));return null};
+</script>
+</body>
+</html>
